@@ -1,0 +1,47 @@
+{% extends "assets/base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Executive Dashboard</h1>
+    </div>
+    {% if user.is_manager_or_admin %}<a href="{% url 'export-csv' %}" class="btn btn-success">Export to CSV</a>{% endif %}
+</div>
+
+<div class="card">
+    <div class="card-header blue">Total Asset Valuation</div>
+    <div class="card-body" style="padding: 24px;">
+        <p style="font-size: 2rem; font-weight: 700; color: #4f8ef7; margin: 0;">
+            ${{ total_asset_value|floatformat:0 }}
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header green">Inventory Breakdown</div>
+    <div class="card-body">
+        <table>
+            <thead>
+                <tr>
+                    <th>Asset Type</th>
+                    <th>Count</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in assets_by_type %}
+                <tr>
+                    <td>{{ item.asset_type }}</td>
+                    <td><strong>{{ item.count }}</strong> units</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2" style="color:#8a90aa; font-style:italic; text-align:center; padding:24px;">No assets found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

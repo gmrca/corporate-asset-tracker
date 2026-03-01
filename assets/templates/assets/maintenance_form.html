@@ -1,0 +1,82 @@
+{% extends "assets/base.html" %}
+
+{% block content %}
+
+<style>
+    .maint-wrapper { max-width: 580px; }
+    .maint-card { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.10); overflow: hidden; }
+    .maint-card-header { background: #1e3a5f; padding: 18px 28px; }
+    .maint-card-header h2 { color: #fff; font-size: 16px; font-weight: 700; margin: 0; }
+    .maint-card-header p { color: rgba(255,255,255,0.6); font-size: 12.5px; margin: 2px 0 0; }
+    .maint-card-body { padding: 28px 28px 24px; }
+    .maint-field { margin-bottom: 22px; }
+    .maint-field label { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #1e3a5f; margin-bottom: 8px; letter-spacing: 0.01em; }
+    .maint-field textarea,
+    .maint-field input[type="text"],
+    .maint-field input[type="date"],
+    .maint-field input[type="number"] {
+        width: 100%; padding: 11px 14px; font-size: 14px; font-family: 'Inter', sans-serif;
+        border: 1.5px solid #d0d6e8; border-radius: 8px; background: #f8f9fc; color: #1a1d2e;
+        outline: none; transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+        box-sizing: border-box; resize: vertical;
+    }
+    .maint-field textarea { min-height: 120px; }
+    .maint-field textarea:focus, .maint-field input:focus {
+        border-color: #1e3a5f; background: #fff; box-shadow: 0 0 0 3px rgba(30,58,95,0.10);
+    }
+    .maint-field .field-hint { font-size: 11.5px; color: #8a90aa; margin-top: 5px; }
+    .maint-field .field-error { font-size: 12px; color: #c0392b; margin-top: 5px; }
+    .cost-input-wrap { position: relative; }
+    .cost-input-wrap .currency-symbol { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #4a5270; font-weight: 600; font-size: 14px; pointer-events: none; }
+    .cost-input-wrap input { padding-left: 26px !important; }
+    .maint-actions { display: flex; align-items: center; gap: 12px; padding-top: 6px; border-top: 1px solid #eef0f7; margin-top: 8px; }
+    .btn-save { background: #1e3a5f; color: #fff; padding: 10px 24px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; font-family: 'Inter', sans-serif; cursor: pointer; transition: background 0.15s; }
+    .btn-save:hover { background: #16304f; }
+    .btn-cancel { color: #6b7280; font-size: 13.5px; font-family: 'Inter', sans-serif; font-weight: 500; text-decoration: none; padding: 10px 16px; border-radius: 8px; border: 1.5px solid #d0d6e8; transition: background 0.15s; }
+    .btn-cancel:hover { background: #f0f2f8; color: #1e3a5f; }
+</style>
+
+<div class="maint-wrapper">
+    <div class="page-header" style="margin-bottom: 24px;">
+        <div>
+            <h1 style="font-size:20px;">🛠️ Log Maintenance</h1>
+            <p style="color:rgba(255,255,255,0.65); font-size:13px; margin-top:3px;">
+                Asset: <strong style="color:#fff;">{{ asset.name }}</strong>
+            </p>
+        </div>
+        <a href="{% url 'asset-detail' asset.pk %}" class="btn btn-secondary">← Back to Detail</a>
+    </div>
+
+    <div class="maint-card">
+        <div class="maint-card-header">
+            <h2>New Maintenance Entry</h2>
+            <p>Fill in the details below to log a repair</p>
+        </div>
+        <div class="maint-card-body">
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="maint-field">
+                    <label>{{ field.label }}</label>
+                    {% if field.name == "cost" %}
+                        <div class="cost-input-wrap">
+                            <span class="currency-symbol">$</span>
+                            {{ field }}
+                        </div>
+                    {% else %}
+                        {{ field }}
+                    {% endif %}
+                    {% if field.help_text %}<div class="field-hint">{{ field.help_text }}</div>{% endif %}
+                    {% if field.errors %}<div class="field-error">⚠️ {{ field.errors }}</div>{% endif %}
+                </div>
+                {% endfor %}
+                <div class="maint-actions">
+                    <button type="submit" class="btn-save">Save Maintenance Log</button>
+                    <a href="{% url 'asset-detail' asset.pk %}" class="btn-cancel">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

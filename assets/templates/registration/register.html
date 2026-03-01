@@ -1,0 +1,25 @@
+{% extends "assets/base.html" %}
+
+{% block content %}
+
+<div class="page-header" style="max-width:500px;">
+    <div>
+        <h1>Create Account</h1>
+        <p>Register to get started</p>
+    </div>
+</div>
+
+<div class="form-card">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Register</button>
+        </div>
+    </form>
+    <p style="margin-top:16px; font-size:13px; color:#8a90aa;">
+        Already have an account? <a href="{% url 'login' %}" style="color:#1e3a5f; font-weight:600;">Login here</a>
+    </p>
+</div>
+
+{% endblock %}

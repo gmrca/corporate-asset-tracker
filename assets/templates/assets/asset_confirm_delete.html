@@ -1,0 +1,25 @@
+{% extends "assets/base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Delete Asset</h1>
+        <p>This action is permanent</p>
+    </div>
+</div>
+
+<div class="delete-box">
+    <h1>Confirm Deletion</h1>
+    <p>Are you sure you want to delete: <strong>{{ object.name }}</strong>?</p>
+    <p><em>This action cannot be undone.</em></p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'asset-list' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

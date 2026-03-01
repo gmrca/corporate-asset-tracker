@@ -1,0 +1,25 @@
+{% extends "assets/base.html" %}
+
+{% block content %}
+
+<div class="page-header" style="max-width:500px;">
+    <div>
+        <h1>Login</h1>
+        <p>Sign in to access the asset tracker</p>
+    </div>
+</div>
+
+<div class="form-card">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Login</button>
+        </div>
+    </form>
+    <p style="margin-top:16px; font-size:13px; color:#8a90aa;">
+        Don't have an account? <a href="{% url 'register' %}" style="color:#1e3a5f; font-weight:600;">Register here</a>
+    </p>
+</div>
+
+{% endblock %}

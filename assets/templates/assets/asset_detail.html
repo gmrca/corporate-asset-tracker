@@ -1,0 +1,69 @@
+{% extends "assets/base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>{{ asset.name }}</h1>
+        <p>{{ asset.get_asset_type_display }}</p>
+    </div>
+    <a href="{% url 'asset-list' %}" class="btn btn-secondary">← Back to List</a>
+</div>
+
+<div class="card">
+    <div class="card-header blue">Asset Information</div>
+    <div class="card-body">
+        <div class="detail-grid">
+            <span class="detail-label">Type</span>
+            <span class="detail-value">{{ asset.get_asset_type_display }}</span>
+            <span class="detail-label">Cost</span>
+            <span class="detail-value">${{ asset.cost|floatformat:2 }}</span>
+            <span class="detail-label">Assigned To</span>
+            <span class="detail-value">
+                {% if asset.assigned_to %}{{ asset.assigned_to.username }}
+                {% else %}<span class="badge-unassigned">Unassigned</span>{% endif %}
+            </span>
+            <span class="detail-label">Created</span>
+            <span class="detail-value">{{ asset.created_at|date:"M d, Y" }}</span>
+        </div>
+        {% if user.is_manager_or_admin %}
+        <div style="padding: 0 22px 20px;">
+            <a href="{% url 'asset-update' asset.pk %}" class="btn btn-info btn-sm">Edit Asset</a>
+            <a href="{% url 'asset-history' asset.pk %}" class="btn btn-warning btn-sm">View History</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header green">
+        <span>Maintenance History</span>
+        <a href="{% url 'maintenance-add' asset.pk %}" class="btn btn-primary btn-sm">+ Add Maintenance Record</a>
+    </div>
+    <div class="card-body">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Cost</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in maintenance_logs %}
+                <tr>
+                    <td>{{ log.service_date|date:"M d, Y" }}</td>
+                    <td>{{ log.description }}</td>
+                    <td>${{ log.cost|floatformat:2 }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" style="color:#8a90aa; font-style:italic; text-align:center; padding:24px;">No maintenance records yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

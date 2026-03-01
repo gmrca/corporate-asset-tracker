@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Asset Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f6fa;
+            color: #1a1d2e;
+            min-height: 100vh;
+        }
+
+        /* NAV */
+        .navbar {
+            background: #1e3a5f;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .navbar-brand {
+            color: #fff;
+            font-weight: 700;
+            font-size: 17px;
+            text-decoration: none;
+            letter-spacing: 0.01em;
+        }
+        .navbar-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .navbar-links a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 6px;
+            transition: background 0.15s, color 0.15s;
+        }
+        .navbar-links a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .navbar-right span {
+            color: rgba(255,255,255,0.7);
+            font-size: 13.5px;
+        }
+        .btn-logout {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn-logout:hover { background: rgba(255,255,255,0.22); }
+        .btn-nav-outline {
+            color: rgba(255,255,255,0.8);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+        .btn-nav-outline:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+        /* MAIN */
+        .main-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 36px 24px;
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            background: #1e3a5f;
+            color: #fff;
+            padding: 20px 28px;
+            border-radius: 10px;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .page-header h1 { font-size: 22px; font-weight: 700; }
+        .page-header p { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 3px; }
+
+        /* CARD */
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+        .card-header {
+            background: #2d6a4f;
+            color: #fff;
+            padding: 13px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .card-header.blue  { background: #1e3a5f; }
+        .card-header.green { background: #2d6a4f; }
+        .card-body { padding: 0; }
+
+        /* TABLE */
+        table { width: 100%; border-collapse: collapse; }
+        thead th {
+            background: #f0f2f8;
+            color: #4a5270;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 11px 18px;
+            text-align: left;
+            border-bottom: 1px solid #e4e7f0;
+        }
+        tbody tr { border-bottom: 1px solid #f0f2f8; transition: background 0.1s; }
+        tbody tr:last-child { border-bottom: none; }
+        tbody tr:hover { background: #f8f9fc; }
+        tbody td { padding: 12px 18px; font-size: 14px; color: #3a3f5c; }
+
+        /* BADGES */
+        .badge-unassigned {
+            background: #fdecea;
+            color: #c0392b;
+            font-size: 11.5px;
+            font-weight: 500;
+            padding: 3px 9px;
+            border-radius: 20px;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 8px 18px;
+            font-size: 13.5px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            border-radius: 7px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 0.15s, box-shadow 0.15s;
+        }
+        .btn:hover { opacity: 0.88; }
+        .btn-primary   { background: #1e3a5f; color: #fff; }
+        .btn-success   { background: #2d6a4f; color: #fff; }
+        .btn-info      { background: #2980b9; color: #fff; font-size: 12.5px; padding: 6px 14px; }
+        .btn-warning   { background: #e67e22; color: #fff; font-size: 12.5px; padding: 6px 14px; }
+        .btn-danger    { background: #c0392b; color: #fff; }
+        .btn-secondary { background: #e4e7f0; color: #3a3f5c; }
+        .btn-sm        { font-size: 12px; padding: 5px 12px; }
+
+        /* FORMS */
+        .form-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            padding: 28px 32px;
+            max-width: 500px;
+        }
+        .form-card p { margin-bottom: 16px; }
+        .form-card label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #3a3f5c;
+            margin-bottom: 5px;
+        }
+        .form-card input,
+        .form-card select,
+        .form-card textarea {
+            width: 100%;
+            padding: 9px 13px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            border: 1.5px solid #d8dbe8;
+            border-radius: 7px;
+            outline: none;
+            transition: border-color 0.15s;
+            background: #fff;
+            color: #1a1d2e;
+        }
+        .form-card input:focus,
+        .form-card select:focus { border-color: #1e3a5f; }
+        .form-card ul { list-style: none; margin-top: 4px; }
+        .form-card ul li { font-size: 12px; color: #c0392b; }
+        .helptext { font-size: 11.5px; color: #8a90aa; margin-top: 3px; display: block; }
+        .form-actions { display: flex; gap: 10px; margin-top: 22px; }
+
+        /* DELETE PAGE */
+        .delete-box {
+            background: #fff5f5;
+            border: 1.5px solid #f5c6c6;
+            border-radius: 10px;
+            padding: 28px 32px;
+            max-width: 480px;
+        }
+        .delete-box h1 { color: #c0392b; font-size: 20px; margin-bottom: 12px; }
+        .delete-box p { font-size: 14px; color: #555; margin-bottom: 8px; line-height: 1.5; }
+        .delete-box .form-actions { margin-top: 20px; }
+
+        /* PAGINATION */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 20px;
+        }
+        .pagination a, .pagination span {
+            display: inline-block;
+            padding: 6px 13px;
+            font-size: 13px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+        }
+        .pagination a { background: #e4e7f0; color: #3a3f5c; transition: background 0.15s; }
+        .pagination a:hover { background: #1e3a5f; color: #fff; }
+        .pagination .current { background: #1e3a5f; color: #fff; }
+        .pagination .disabled { background: #f0f2f8; color: #b0b5c9; cursor: default; }
+        .pagination-info { text-align: center; font-size: 13px; color: #8a90aa; padding-bottom: 16px; }
+
+        /* DETAIL */
+        .detail-grid { display: grid; grid-template-columns: 160px 1fr; gap: 14px 24px; padding: 22px; }
+        .detail-label { font-size: 13px; font-weight: 600; color: #8a90aa; text-transform: uppercase; letter-spacing: 0.05em; }
+        .detail-value { font-size: 14px; color: #1a1d2e; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="navbar-brand">Corporate Asset Tracker</a>
+    <div class="navbar-links">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'asset-list' %}">Asset List</a>
+        {% if user.is_manager_or_admin %}
+        <a href="{% url 'asset-create' %}">+ Add Asset</a>
+        {% endif %}
+    </div>
+    <div class="navbar-right">
+        {% if user.is_authenticated %}
+            <span>Hello, <strong style="color:#fff;">{{ user.username }}</strong> </span>
+            {% if user.is_manager_or_admin %}
+            <a href="{% url 'register' %}" class="btn-nav-outline">Create New User</a>
+            {% endif %}
+            <form action="{% url 'logout' %}" method="post" style="margin:0;">
+                {% csrf_token %}
+                <button type="submit" class="btn-logout">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn-nav-outline">Login</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="main-content">
+    {% if messages %}
+        {% for message in messages %}
+        <div style="background:#d4edda; color:#155724; border:1px solid #c3e6cb; border-radius:8px; padding:12px 18px; margin-bottom:18px; font-size:14px;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>
